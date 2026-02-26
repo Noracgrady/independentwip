@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCG Travel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Slab:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f5f0e8;
+    --ink: #1a1410;
+    --rust: #c4622d;
+    --teal: #2a6b6e;
+    --gold: #c9a84c;
+    --mist: #e8e2d9;
+    --cream: #faf8f4;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Josefin Slab', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26,20,16,0.08);
+  }
+
+  .logo {
+    font-family: 'Josefin Slab', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo span { color: var(--rust); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Josefin Slab', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--rust); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream) !important;
+    opacity: 1 !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--rust); color: var(--cream) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Josefin Slab', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-title {
+    font-family: 'Josefin Slab', serif;
+    font-size: clamp(3.5rem, 5.5vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.0;
+    margin-bottom: 2rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(26,20,16,0.65);
+    max-width: 38ch;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--rust);
+    color: white;
+    padding: 1rem 2.2rem;
+    font-family: 'Josefin Slab', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--ink); transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: var(--ink);
+    font-family: 'Josefin Slab', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.65;
+    transition: opacity 0.2s;
+  }
+  .btn-ghost:hover { opacity: 1; }
+  .btn-ghost::after { content: '→'; }
+
+  .hero-image {
+    position: relative;
+    overflow: hidden;
+    background: var(--teal);
+  }
+  .hero-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(160deg, rgba(42,107,110,0.3) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600'%3E%3Cdefs%3E%3CradialGradient id='a' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0' stop-color='%23c9a84c' stop-opacity='.3'/%3E%3Cstop offset='1' stop-color='%232a6b6e' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect fill='%232a6b6e' width='400' height='600'/%3E%3Crect fill='url(%23a)' width='400' height='600'/%3E%3C/svg%3E");
+    background-size: cover;
+    z-index: 0;
+  }
+
+  .hero-card-overlay {
+    position: absolute;
+    bottom: 3rem;
+    left: -2rem;
+    background: var(--cream);
+    padding: 1.8rem 2.2rem;
+    width: 280px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    z-index: 2;
+    animation: slideUp 0.8s 0.4s both ease-out;
+  }
+
+  .hero-card-overlay .dest-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.5rem;
+  }
+  .hero-card-overlay h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+  .hero-card-overlay p {
+    font-size: 0.8rem;
+    color: rgba(26,20,16,0.6);
+    line-height: 1.5;
+  }
+
+  .hero-stat-strip {
+    position: absolute;
+    top: 3rem;
+    right: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    z-index: 2;
+    animation: fadeIn 1s 0.6s both;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: white;
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--ink);
+    overflow: hidden;
+    padding: 0.8rem 0;
+  }
+  .marquee-inner {
+    display: flex;
+    gap: 4rem;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    flex-shrink: 0;
+  }
+  .marquee-item span { color: var(--gold); margin-right: 4rem; }
+
+  /* ── DESTINATIONS ── */
+  #destinations {
+    padding: 8rem 5rem;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+  .section-title em { font-style: italic; color: var(--teal); }
+
+  .section-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid currentColor;
+  }
+  .section-link:hover { opacity: 1; }
+
+  .destinations-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 380px 260px;
+    gap: 1rem;
+  }
+
+  .dest-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .dest-card:first-child { grid-row: 1 / 3; }
+
+  .dest-card-bg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease;
+  }
+  .dest-card:hover .dest-card-bg { transform: scale(1.04); }
+
+  /* Destination color backgrounds */
+  .dest-card:nth-child(1) .dest-card-bg { background: linear-gradient(160deg, #1a3a4a 0%, #2d6a7a 40%, #4a9070 100%); }
+  .dest-card:nth-child(2) .dest-card-bg { background: linear-gradient(160deg, #4a2a1a 0%, #8b4513 50%, #c4622d 100%); }
+  .dest-card:nth-child(3) .dest-card-bg { background: linear-gradient(160deg, #1a2a3a 0%, #2a4a6a 50%, #3a6a8a 100%); }
+  .dest-card:nth-child(4) .dest-card-bg { background: linear-gradient(160deg, #3a2a4a 0%, #6a3a8a 50%, #9a6aba 100%); }
+  .dest-card:nth-child(5) .dest-card-bg { background: linear-gradient(160deg, #1a3a1a 0%, #2a6a4a 50%, #4a9a6a 100%); }
+
+  /* Pseudo-geographic shapes in cards */
+  .dest-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+
+  .dest-card-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    z-index: 2;
+    transform: translateY(4px);
+    transition: transform 0.3s;
+  }
+  .dest-card:hover .dest-card-info { transform: translateY(0); }
+
+  .dest-card-info .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.4rem;
+  }
+  .dest-card-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: white;
+    line-height: 1;
+  }
+  .dest-card:not(:first-child) .dest-card-info h3 { font-size: 1.4rem; }
+
+  /* ── BLOG ── */
+  #blog {
+    padding: 8rem 5rem;
+    background: var(--sand);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    margin-top: 4rem;
+  }
+
+  .blog-card {
+    background: var(--cream);
+    border-radius: 3px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  }
+
+  .blog-card-img {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+  .blog-card:nth-child(1) .blog-card-img { background: linear-gradient(135deg, #2a6b6e, #4a9a7a); }
+  .blog-card:nth-child(2) .blog-card-img { background: linear-gradient(135deg, #c4622d, #e8a050); }
+  .blog-card:nth-child(3) .blog-card-img { background: linear-gradient(135deg, #1a3a6a, #2a6aaa); }
+
+  .blog-card-img-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s;
+  }
+  .blog-card:hover .blog-card-img-inner { transform: scale(1.05); }
+
+  /* Photo composition shapes */
+  .blog-card-img::after {
+    content: '';
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .blog-card-body { padding: 1.8rem; }
+
+  .blog-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .blog-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+  .blog-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    color: rgba(26,20,16,0.4);
+  }
+
+  .blog-card-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+  .blog-card-body p {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: rgba(26,20,16,0.6);
+    margin-bottom: 1.2rem;
+  }
+
+  .read-more {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .read-more:hover { gap: 0.8rem; }
+  .read-more::after { content: '→'; }
+
+  /* ── FEATURED STORY ── */
+  .featured-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 3rem;
+    border-radius: 3px;
+    overflow: hidden;
+    min-height: 480px;
+  }
+
+  .featured-img {
+    background: linear-gradient(135deg, #1a3a4a 0%, #2a6a8a 50%, #4a9a6a 100%);
+    position: relative;
+  }
+  .featured-img::before {
+    content: 'FEATURED STORY';
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    color: rgba(255,255,255,0.6);
+    background: rgba(0,0,0,0.3);
+    padding: 0.4rem 0.8rem;
+  }
+  .featured-img-decor {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .featured-img-decor svg { opacity: 0.15; }
+
+  .featured-content {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .featured-content .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .featured-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .featured-content p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(250,248,244,0.65);
+    margin-bottom: 2.5rem;
+  }
+  .featured-content .author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .author-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--rust);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: white;
+  }
+  .author-info .name {
+    font-size: 0.85rem;
+    color: var(--cream);
+    margin-bottom: 0.2rem;
+  }
+  .author-info .role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+  }
+
+  /* ── NEWSLETTER ── */
+  #newsletter {
+    padding: 8rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .nl-text .section-label { margin-bottom: 1rem; }
+  .nl-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .nl-text h2 em { font-style: italic; color: var(--rust); }
+  .nl-text p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(26,20,16,0.6);
+  }
+
+  .nl-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .nl-form input {
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid rgba(26,20,16,0.2);
+    padding: 0.9rem 0;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .nl-form input:focus { border-color: var(--rust); }
+  .nl-form input::placeholder { color: rgba(26,20,16,0.35); }
+  .nl-form button {
+    background: var(--rust);
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+  .nl-form button:hover { background: var(--ink); }
+  .nl-privacy {
+    font-size: 0.72rem;
+    color: rgba(26,20,16,0.4);
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(250,248,244,0.6);
+    padding: 5rem 5rem 3rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand .logo { color: var(--cream); }
+  .footer-brand p {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    margin: 1.5rem 0;
+    max-width: 28ch;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 1rem;
+  }
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .social-btn:hover { background: var(--rust); border-color: var(--rust); color: white; }
+
+  .footer-col h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 1.5rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-col a {
+    font-size: 0.85rem;
+    color: rgba(250,248,244,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── DECORATIVE ── */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px;
+  }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: var(--teal);
+    padding: 5rem;
+    display: grid;
+    grid-template-columns: 1fr 2px 1fr 2px 1fr;
+    gap: 3rem;
+    align-items: center;
+    text-align: center;
+  }
+  .about-divider { background: rgba(255,255,255,0.15); height: 80px; align-self: center; }
+  .about-item .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: white;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .about-item .label-sm {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  .about-item p {
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.7);
+    margin-top: 0.5rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">NCG <span>Travel</span></a>
+  <ul class="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">✦ Study Abroad Experiences</div>
+    <h1 class="hero-title">
+      NCG's<br>
+      <em>Travel</em><br>
+      Blog<br>
+    </h1>
+    <p class="hero-desc">
+      NCG Travel will guide you through study abroad stories for first timers, and experienced travelers.
+    </p>
+    <div class="hero-actions">
+      <a href="#destinations" class="btn-primary">Explore Destinations</a>
+      <a href="#blog" class="btn-ghost">Read the Blog</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <div class="hero-stat-strip">
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Countries</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Tips & Tricks</div>
+      </div>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span class="marquee-item">London · England <span>✦</span></span>
+    <span class="marquee-item">Edinburgh · Scotland <span>✦</span></span>
+    <span class="marquee-item">Llandudno · Wales <span>✦</span></span>
+    <span class="marquee-item">Paris · France <span>✦</span></span>
+    <span class="marquee-item">Cork · Ireland <span>✦</span></span>
+    <span class="marquee-item">Florence · Italy <span>✦</span></span>
+    <span class="marquee-item">Lisbon · Portugal <span>✦</span></span>
+  </div>
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="section-header">
+    <div>
+      <div class="section-label">✦ Where to Go</div>
+      <h2 class="section-title">My<br><em>Destinations</em></h2>
+    </div>
+    <a href="#" class="section-link">View All</a>
+  </div>
+
+  <div class="destinations-grid fade-in">
+    <div class="dest-card">
+      <div class="dest-card-bg"></div>
+      <div class="dest-card-info">
+        <div class="tag">England</div>
+        <h3>London</h3>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-card-bg"></div>
+      <div class="dest-card-info">
+        <div class="tag">Scotland</div>
+        <h3>Edinburgh</h3>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-card-bg"></div>
+      <div class="dest-card-info">
+        <div class="tag">Italy</div>
+        <h3>Florence</h3>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-card-bg"></div>
+      <div class="dest-card-info">
+        <div class="tag">Ireland</div>
+        <h3>Cork</h3>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-card-bg"></div>
+      <div class="dest-card-info">
+        <div class="tag">Portugal</div>
+        <h3>Lisbon</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div id="about" class="about-strip fade-in">
+  <div class="about-item">
+    <div class="num">5+</div>
+    <div class="label-sm">Countries Covered</div>
+    <p>From hidden mountain towns to urban cities</p>
+  </div>
+  <div class="about-divider"></div>
+  <div class="about-item">
+    <div class="num">20+</div>
+    <div class="label-sm">Photos</div>
+    <p>Beautiful sceneries shown in personal images</p>
+  </div>
+  <div class="about-divider"></div>
+  <div class="about-item">
+    <div class="num">10+</div>
+    <div class="label-sm">Tips & Tricks</div>
+    <p>Detailed itineraries, tips, and honest recommendations</p>
+  </div>
+</div>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-header">
+    <div>
+      <div class="section-label">✦ The NCG Journal</div>
+      <h2 class="section-title">Stories from<br><em>Abroad</em></h2>
+    </div>
+    <a href="#" class="section-link">All Articles</a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="featured-story fade-in">
+    <div class="featured-img">
+      <div class="featured-img-decor">
+        <svg width="280" height="280" viewBox="0 0 280 280" fill="none">
+          <circle cx="140" cy="140" r="120" stroke="white" stroke-width="1"/>
+          <circle cx="140" cy="140" r="80" stroke="white" stroke-width="0.5"/>
+          <line x1="140" y1="20" x2="140" y2="260" stroke="white" stroke-width="0.5"/>
+          <line x1="20" y1="140" x2="260" y2="140" stroke="white" stroke-width="0.5"/>
+        </svg>
+      </div>
+    </div>
+    <div class="featured-content">
+      <div class="label">✦ Editor's Pick · February 2026</div>
+      <h2>A Week in Italy: Learning to Travel Alone</h2>
+      <p>I should have known something bad would happen in my solo trip to Italy when I chose the 6 A.M. flight, where I had to leave my London flat at 2 A.M...
+        <div class="author-avatar">N</div>
+        <div class="author-info">
+          <div class="name">Nora Grady</div>
+          <div class="role">Stories from Abroad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG CARDS -->
+  <div class="blog-grid fade-in">
+    <div class="blog-card">
+      <div class="blog-card-img">
+        <div class="blog-card-img-inner"></div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-meta">
+          <span class="blog-cat">Food & Culture</span>
+          <span class="blog-date">Feb 2026</span>
+        </div>
+        <h3>What I Ate In 4 Months In London</h3>
+        <p>London isn't exactly known for it's food, but I found the best places.</p>
+        <a href="#" class="read-more">Read Article</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-card-img">
+        <div class="blog-card-img-inner"></div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-meta">
+          <span class="blog-cat">England Travels</span>
+          <span class="blog-date">Feb 2026</span>
+        </div>
+        <h3>Why You Should Be Taking Day Trips Out of London</h3>
+        <p>Being able to see other parts of England other than London was incredibly interesting to see how many different and beautiful places there are in the country.</p>
+        <a href="#" class="read-more">Read Article</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-card-img">
+        <div class="blog-card-img-inner"></div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-meta">
+          <span class="blog-cat">European Adventures</span>
+          <span class="blog-date">Feb 2026</span>
+        </div>
+        <h3>A Practical Guide to European Weekend Trips</h3>
+        <p>Planning weekend trips can take a lot of work and research. Here are some key points of what you need to know about planning one.</p>
+        <a href="#" class="read-more">Read Article</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="nl-text fade-in">
+    <div class="section-label">✦ Have Questions?</div>
+    <h2>Connect with Me</h2>
+    <p>Message with me! No matter the questions, comments, or concerns, I will get back to you asap.</p>
+  </div>
+  <div class="fade-in" style="transition-delay:0.2s">
+    <form class="nl-form" onsubmit="handleSubscribe(event)">
+      <input type="text" placeholder="Your first name" required>
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit">Submit →</button>
+    </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">NCG <span style="color:var(--rust);font-style:italic">Travel</span></a>
+      <p>Study abroad stories, photos, and tips & tricks for your next adventure.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">IG</a>
+        <a href="#" class="social-btn">PI</a>
+      </div>
+    </div>
+    <div class="footer-col">
+    </div>
+    <div class="footer-col">
+    </div>
+    <div class="footer-col">
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 NCG Travel. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-ins
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Subscribe handler
+  function handleSubscribe(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = '✦ Welcome to the Journal!';
+    btn.style.background = '#2a6b6e';
+    e.target.reset();
+  }
+
+  // Smooth nav background on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.borderBottomColor = 'rgba(26,20,16,0.12)';
+    } else {
+      nav.style.borderBottomColor = 'rgba(26,20,16,0.08)';
+    }
+  });
+</script>
+</body>
+</html>
